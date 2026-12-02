@@ -1,0 +1,13 @@
+/* unique design + scroll-driven motion; Arcane font (live preview uses Cinzel as a stand-in) */
+:root{--fd:'Arcane','Cinzel',Georgia,serif}
+h1,h2,.logo,.stats b,.mh h3{font-family:var(--fd)}
+h1{font-size:clamp(2.3rem,6.2vw,5rem);letter-spacing:.01em;line-height:1.08}h2{font-size:clamp(1.8rem,4vw,3rem);letter-spacing:.02em}.logo{letter-spacing:.1em;font-size:1.5rem}
+.wm{position:absolute;left:0;top:30px;z-index:-1;font-family:var(--fd);font-weight:700;font-size:clamp(5rem,19vw,17rem);line-height:1;white-space:nowrap;color:transparent;-webkit-text-stroke:1.2px #593B2C36;pointer-events:none;user-select:none}.dark .wm{-webkit-text-stroke-color:#C58B5236}
+.sn{position:absolute;left:16px;top:50%;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);font-size:.66rem;letter-spacing:.35em;opacity:.55;white-space:nowrap;z-index:1;pointer-events:none}@media(max-width:1100px){.sn{display:none}}
+.drip{position:absolute;left:0;right:0;top:-1px;height:clamp(46px,7vw,96px);z-index:2;pointer-events:none;transform-origin:top;transform:scaleY(0);transition:transform 1.3s cubic-bezier(.22,1,.36,1)}.drip.in{transform:none}.drip svg{width:100%;height:100%;display:block}
+.sw{opacity:.22;transition:opacity .35s}.sw.on{opacity:1}
+.fbn{position:fixed;top:0;border-radius:50%;background:linear-gradient(135deg,#7a4e33,#1a0f0a);box-shadow:inset -2px 0 0 #0008;pointer-events:none;z-index:4;will-change:transform}
+#cr{position:fixed;left:0;top:0;width:38px;height:38px;margin:-19px 0 0 -19px;border:1.5px solid #C58B52;border-radius:50%;pointer-events:none;z-index:160;transition:width .25s,height .25s,margin .25s,background .25s}#cr.h{width:66px;height:66px;margin:-33px 0 0 -33px;background:#C58B5233}
+.bdg{position:absolute;left:-2%;bottom:6%;width:clamp(92px,14vw,132px);aspect-ratio:1;z-index:3;border-radius:50%;background:#ffffff14;border:1px solid #ffffff38;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:grid;place-items:center;box-shadow:0 12px 34px #0006}
+.bdg svg{position:absolute;inset:0;width:100%;height:100%;fill:#e9d3b5;font-size:9.4px;font-family:var(--i);animation:spin 18s linear infinite}.bdg span{font-size:1.7rem}
+@media(hover:none){#cr{display:none}}

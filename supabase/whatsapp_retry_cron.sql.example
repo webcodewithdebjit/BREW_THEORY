@@ -1,0 +1,21 @@
+-- Optional retry scheduler. Run once in Supabase SQL Editor after enabling pg_cron + pg_net.
+-- Store the shared webhook secret in Supabase Vault, not in the website or this file.
+create extension if not exists pg_cron;
+create extension if not exists pg_net;
+
+select vault.create_secret('REPLACE_WITH_WHATSAPP_WEBHOOK_SECRET','bt_whatsapp_webhook_secret');
+
+select cron.schedule(
+  'brew-theory-whatsapp-retry',
+  '*/5 * * * *',
+  $job$
+    select net.http_post(
+      url := 'https://YOUR_PROJECT_REF.supabase.co/functions/v1/whatsapp-returning-customer',
+      headers := jsonb_build_object(
+        'Content-Type','application/json',
+        'x-webhook-secret',(select decrypted_secret from vault.decrypted_secrets where name='bt_whatsapp_webhook_secret')
+      ),
+      body := jsonb_build_object('mode','retry')
+    );
+  $job$
+);

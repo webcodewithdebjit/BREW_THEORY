@@ -1,0 +1,9 @@
+{
+  "name": "brew-theory-website",
+  "private": true,
+  "version": "2.0.0",
+  "scripts": {
+    "build:config": "node scripts/build-config.js",
+    "serve": "npx serve ."
+  }
+}

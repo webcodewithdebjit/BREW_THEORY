@@ -1,0 +1,11 @@
+/* customer gallery */
+.up{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center;max-width:920px;margin:26px auto 10px;padding:14px;border-radius:30px;background:#ffffff73;border:1px solid #fff;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 10px 34px #593b2c26,inset 0 1px 0 #fff}
+.up input:not([type=file]){flex:1;min-width:150px;padding:12px 18px;border-radius:999px;border:1px solid #21161033;background:#ffffffa6;font:inherit;color:var(--k)}.up input:focus{outline:2px solid var(--g)}
+.drop{display:inline-flex;align-items:center;padding:12px 20px;border-radius:999px;border:1.5px dashed var(--b);cursor:pointer;font-size:.85rem;font-weight:600;color:var(--b);background:#ffffff8c;max-width:100%;transition:.3s}.drop:hover{background:#fff}.drop span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:210px}
+.light .er{color:#a8321f}.er.ok{color:#2f7a3a!important}
+.cgrid{columns:3 240px;column-gap:16px;margin-top:26px}
+.cgi{break-inside:avoid;position:relative;margin-bottom:16px;border-radius:20px;overflow:hidden;border:1px solid #ffffffb3;box-shadow:0 10px 30px #593b2c33;background:#fff;cursor:zoom-in}.cgi img{width:100%;display:block;transition:.6s}.cgi:hover img{transform:scale(1.06)}
+.cgi figcaption{position:absolute;left:10px;right:10px;bottom:10px;padding:8px 12px;border-radius:14px;background:#211610b3;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-size:.78rem;border:1px solid #fff3;line-height:1.4;pointer-events:none}
+.cgi .del{position:absolute;top:10px;right:10px;float:none;background:#211610b3;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.lb{position:fixed;inset:0;z-index:100;background:#150d09e6;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:none;place-items:center;padding:20px}.lb.o{display:grid}.lb img{max-width:min(92vw,900px);max-height:84vh;border-radius:18px;box-shadow:0 30px 80px #000}
+.lb button{position:absolute;top:calc(env(safe-area-inset-top,0px) + 16px);right:18px;background:#ffffff26;border:1px solid #fff4;color:#fff;font-size:1.3rem;width:44px;height:44px;border-radius:50%;cursor:pointer}

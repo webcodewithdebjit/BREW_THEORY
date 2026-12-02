@@ -1,0 +1,46 @@
+/* ===== v13: new features — Brew Lab, scroll cup, ticker, bean burst, "right now" pick ===== */
+/* ticker */
+.tick{background:linear-gradient(90deg,#a86d3a,var(--g),#a86d3a);color:var(--k);padding:15px 0;overflow:hidden;white-space:nowrap;transform:rotate(-1.2deg);margin:-18px -2% 0;position:relative;z-index:3;box-shadow:0 12px 34px #0006}
+.tick div{display:inline-flex;gap:34px;animation:mq 26s linear infinite;font-family:var(--s);font-size:1.35rem;font-weight:700;letter-spacing:.1em;padding-right:34px}
+.tick:hover div{animation-play-state:paused}.tick span{display:inline-flex;align-items:center;gap:34px}.tick span::after{content:'☕';font-size:1.1rem;animation:spin 6s linear infinite}
+/* right-now pick */
+.nowp{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;width:fit-content;max-width:100%;margin-top:22px;padding:12px 20px;border-radius:18px;background:linear-gradient(135deg,#ffffff24,#ffffff0a);border:1px solid #ffffff38;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:.4s;animation:hUp 1s 2.1s cubic-bezier(.22,1,.36,1) both}
+.nowp:hover{border-color:var(--g);transform:translateY(-3px)}.nowp span{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--g);flex:1 0 100%}.nowp b{font-family:var(--s);font-size:1.15rem}.nowp em{font-style:normal;color:var(--g);font-weight:600}
+/* scroll cup meter */
+.cm{position:fixed;right:14px;top:50%;translate:0 -50%;z-index:60;display:grid;justify-items:center;gap:4px;padding:10px 8px;border-radius:999px;background:linear-gradient(135deg,#ffffff2e,#2116106e);border:1px solid #ffffff4d;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 30px #0006;pointer-events:none}
+.cm svg{width:30px;height:48px}.cm b{font-size:.62rem;color:#f3e3c9;letter-spacing:.06em}.cm.full{animation:pls 1.4s ease-in-out 3}.cm.full b{color:var(--g)}
+@media(max-width:900px){.cm{display:none}}
+/* bean burst */
+.bb{position:fixed;z-index:210;width:10px;height:15px;margin:-7px 0 0 -5px;border-radius:50%;background:linear-gradient(135deg,#8a5a3c,#1a0f0a);pointer-events:none;animation:bbo .95s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes bbo{0%{transform:translate(0,0) rotate(0) scale(.4);opacity:1}70%{opacity:1}100%{transform:translate(var(--dx),calc(var(--dy) + 70px)) rotate(var(--r)) scale(1);opacity:0}}
+/* experience tilt */
+.exf{transform:perspective(800px) translateY(0) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));position:relative;transition:transform .25s ease-out,box-shadow .4s}
+.exf:hover{transform:perspective(800px) translateY(-6px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.exf::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),#ffffff40,transparent 55%)}.exf:hover::after{opacity:1}
+.btn{will-change:translate;transition:.3s,translate .2s ease-out}
+/* Brew Lab */
+.labg{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,64px);align-items:center;margin-top:48px;padding:clamp(20px,4vw,44px);border-radius:34px;color:var(--c);background:radial-gradient(circle at 20% 20%,#4a2f21,var(--k) 70%);border:1px solid #C58B5266;box-shadow:0 30px 80px #211610aa,inset 0 1px 0 #ffffff33;text-align:left}
+.labv{display:grid;place-items:center;position:relative}.labv::before{content:'';position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#C58B5255,transparent 65%);animation:pls 4s ease-in-out infinite;border-radius:50%}
+.labsv{position:relative;width:min(100%,280px);overflow:visible;filter:drop-shadow(0 24px 24px #0008)}
+#lliq{transform:translateY(var(--ly,84px));transition:transform .9s cubic-bezier(.3,1.3,.5,1)}#lcol{transition:fill .7s}#lcr{transition:height .6s cubic-bezier(.3,1.3,.5,1)}
+#lliq::after{content:''}.lsurf{animation:hsW 2.4s linear infinite}
+.lice{transition:opacity .5s,transform .7s cubic-bezier(.3,1.4,.5,1)}.lice.off{opacity:0;transform:translateY(-70px)}.lice rect{transform-box:fill-box;transform-origin:center;animation:hsBob 3.6s ease-in-out infinite}.lice rect:nth-child(2){animation-delay:-1.4s}.lice rect:nth-child(3){animation-delay:-2.4s}
+.lst{opacity:0;transition:opacity .6s}.lst.on{opacity:1}.lst path{fill:none;stroke:#fff;stroke-opacity:.55;stroke-width:5;stroke-linecap:round;animation:lsr 3s ease-in-out infinite}.lst path:nth-child(2){animation-delay:-1s}.lst path:nth-child(3){animation-delay:-2s}
+@keyframes lsr{0%{transform:translateY(14px);opacity:0}40%{opacity:1}100%{transform:translateY(-22px);opacity:0}}
+.lbb circle{fill:#fff;opacity:0;animation:hsBu 4s linear infinite}.lbb circle:nth-child(2){animation-delay:-1.2s}.lbb circle:nth-child(3){animation-delay:-2.3s}.lbb circle:nth-child(4){animation-delay:-3s}
+.labc h3{font-size:1.6rem;margin-bottom:14px;color:var(--g)}.labc label,.labc .lt{display:block;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;opacity:.8;margin:18px 0 8px}
+.lchips{display:flex;gap:8px;flex-wrap:wrap}.lchips button{padding:9px 18px;border-radius:999px;border:1px solid #ffffff3a;background:#ffffff12;color:inherit;font:inherit;font-size:.84rem;cursor:pointer;transition:.3s}
+.lchips button:hover{border-color:var(--g)}.lchips button.on{background:linear-gradient(135deg,#e0aa72,#C58B52);color:var(--k);border-color:transparent;animation:pop .45s}
+.labc select{width:100%;padding:12px 16px;border-radius:14px;border:1px solid #ffffff3a;background:#ffffff14;color:#fff;font:inherit}.labc select option{color:#211610}
+.labc input[type=range]{width:100%;accent-color:#C58B52}.lsc{display:flex;justify-content:space-between;font-size:.74rem;opacity:.7}
+.lopt{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}.lopt label{display:inline-flex;align-items:center;gap:9px;margin:10px 0 0;padding:10px 16px;border-radius:999px;border:1px solid #ffffff3a;background:#ffffff12;cursor:pointer;letter-spacing:.02em;text-transform:none;font-size:.86rem;opacity:1}
+.lopt input{accent-color:#C58B52;width:16px;height:16px}.lopt label.dis{opacity:.4;pointer-events:none}
+.labo{margin-top:24px;padding:18px 20px;border-radius:20px;background:#ffffff14;border:1px dashed #C58B52;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.labo b{display:block;font-family:var(--s);font-size:1.35rem}.labo span{font-size:.84rem;opacity:.8}.labo .btn{padding:12px 22px}
+@media(max-width:860px){.labg{grid-template-columns:1fr}.labsv{width:min(100%,220px)}}
+
+/* owner login prompt */
+#btlogin{position:fixed;inset:0;z-index:600;display:grid;place-items:center;background:#0c0705d9;backdrop-filter:blur(10px);padding:18px}
+#btlogin form{width:min(380px,100%);padding:30px;border-radius:24px;background:linear-gradient(135deg,#3a2418,#150d09);border:1px solid #C58B52;box-shadow:0 30px 80px #000;display:grid;gap:12px;color:#F5EFE6;animation:pop .4s}
+#btlogin h2{font-family:var(--s);text-align:center;color:var(--g)}#btlogin input{padding:13px 16px;border-radius:14px;border:1px solid #ffffff3a;background:#ffffff14;color:#fff;font:inherit}
+#btlogin .er{color:#ff9b8a;min-height:1.2em;font-size:.85rem;text-align:center}#btlogin div{display:flex;gap:10px}#btlogin button{flex:1;padding:12px;border-radius:999px;border:1px solid #ffffff44;background:none;color:#fff;font:inherit;cursor:pointer}#btlogin .go{background:linear-gradient(135deg,#e0aa72,#C58B52);color:#211610;font-weight:600;border:0}

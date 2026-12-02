@@ -1,0 +1,6 @@
+project_id = "brew-theory"
+
+[functions.whatsapp-returning-customer]
+# Database and Meta webhooks are authenticated inside the function using
+# x-webhook-secret and Meta's X-Hub-Signature-256, respectively.
+verify_jwt = false

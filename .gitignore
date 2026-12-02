@@ -1,0 +1,8 @@
+# Local credentials and generated frontend config
+.env
+.env.*
+!.env.example
+js/runtime-config.js
+node_modules/
+dist/
+.DS_Store

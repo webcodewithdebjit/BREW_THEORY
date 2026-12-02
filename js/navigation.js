@@ -1,0 +1,4 @@
+let navScrollQueued=false;addEventListener('scroll',()=>{if(!navScrollQueued){navScrollQueued=true;requestAnimationFrame(()=>{navScrollQueued=false;nav.classList.toggle('s',scrollY>40)})}},{passive:true});
+/* Mobile menu behavior is initialized in the accessible navigation controller below. */
+const L=[...document.querySelectorAll('.nl a')];const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)L.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});['home','about','menu','experience','gallery','contact'].forEach(i=>so.observe(document.getElementById(i)));dr.onclick=()=>dr.classList.remove('o');
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.12});document.querySelectorAll('.r').forEach(x=>io.observe(x));
